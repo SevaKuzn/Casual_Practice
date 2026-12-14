@@ -7,22 +7,33 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float _jumpForce;
     private bool _isGround = false;
 
-    void Update()
+    private void Update()
     {
-        if (_isGround && Keyboard.current.spaceKey.wasPressedThisFrame)
+        Jump("update");
+    }
+
+    public void Jump(string cond)
+    {
+        if (cond == "button".ToLower())
         {
-            _rb.AddForce(Vector2.up * _jumpForce, ForceMode2D.Impulse);
-            Debug.Log("jump");
+            if (_isGround)
+            {
+                _rb.AddForce(Vector2.up * _jumpForce, ForceMode2D.Impulse);
+            }
+        }
+        else if (cond == "update".ToLower())
+        {
+            if (_isGround && (Keyboard.current.spaceKey.wasPressedThisFrame || Keyboard.current.wKey.wasPressedThisFrame))
+            {
+                _rb.AddForce(Vector2.up * _jumpForce, ForceMode2D.Impulse);
+            }
         }
     }
 
-    public void Jump()
+    public void Death()
     {
-        if (_isGround)
-        {
-            _rb.AddForce(Vector2.up * _jumpForce, ForceMode2D.Impulse);
-            Debug.Log("JumpBtn");
-        }
+        Time.timeScale = 0f;
+        Debug.Log("umer");
     }
 
     private void OnTriggerEnter2D(Collider2D other)
@@ -30,7 +41,10 @@ public class PlayerController : MonoBehaviour
         if (other.gameObject.CompareTag("Ground"))
         {
             _isGround = true;
-            Debug.Log("bool");
+        }
+        if (other.gameObject.CompareTag("Enemy"))
+        {
+            Death();
         }
     }
 
