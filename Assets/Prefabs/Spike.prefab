@@ -133,7 +133,9 @@ EdgeCollider2D:
   m_EdgeRadius: 0
   m_Points:
   - {x: -0.4833789, y: -0.27069634}
-  - {x: -0.00244236, y: 0.58874774}
+  - {x: -0.11057186, y: 0.38515472}
+  - {x: -0.0068035126, y: 0.3903141}
+  - {x: 0.109891415, y: 0.38898706}
   - {x: 0.23288631, y: 0.16667676}
   - {x: 0.47892046, y: -0.27459407}
   - {x: -0.47514057, y: -0.2762367}
@@ -155,6 +157,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ObjectMove
   _object: {fileID: 908943797057538993}
   _speed: 5
+  _updateSpeed: 2
+  IsUpgrade: 0
 --- !u!50 &2608863193995707021
 Rigidbody2D:
   serializedVersion: 5

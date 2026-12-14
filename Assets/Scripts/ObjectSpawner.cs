@@ -11,7 +11,6 @@ public class ObjectSpawner : MonoBehaviour
     [SerializeField] private Vector2 _spawnPlace;
     [SerializeField]  private float _minSpawnTime;
     [SerializeField]  private float _maxSpawnTime;
-    [SerializeField] private int _waveForSpeedUpgrade;
 
     private float _randSpawnTime;
     private bool _isTimer = false;
@@ -29,9 +28,8 @@ public class ObjectSpawner : MonoBehaviour
             _isTimer = false;
             _timer = 0f;
             Instantiate(_prefab, _spawnPlace, Quaternion.identity);
-            Debug.Log(_randSpawnTime);
             _randSpawnTime = GetRandomSpawnTime();
-            _waveForSpeedUpgrade++;
+            
         }
 
         if (_timer <= _randSpawnTime)
@@ -41,11 +39,6 @@ public class ObjectSpawner : MonoBehaviour
         else
         {
             _isTimer = true;
-        }
-
-        if (_waveForSpeedUpgrade == 3)
-        {
-            objMove.ChangeSpeed(_prefab, _waveForSpeedUpgrade);
         }
     }
 
