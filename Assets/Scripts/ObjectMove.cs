@@ -5,11 +5,6 @@ public class ObjectMove : MonoBehaviour
 {
     [SerializeField] private GameObject _object;
     [SerializeField] public float _speed;
-    [SerializeField] private float _updateSpeed;
-    private void Start()
-    {
-        _speed = 5f;
-    }
 
     void Update()
     {
@@ -22,5 +17,16 @@ public class ObjectMove : MonoBehaviour
         {
             Destroy(gameObject);
         }
+    }
+
+    public void UpgradeSpeed(float updateSpeed)
+    {
+        _speed += updateSpeed;
+        Debug.Log("upgrade");
+    }
+
+    public void SetSpeed(float newSpeed)
+    {
+        _speed += newSpeed;
     }
 }

@@ -10,9 +10,9 @@ public class ScoreText : MonoBehaviour
     
     private void FixedUpdate()
     {
-        _recordText.text = $"Рекорд: {_record.ToString("F2")}";
-        _scoreText.text = $"Счет: {_score.ToString("F2")}";
-        _score += 0.005f;
+        _recordText.text = $"Рекорд: {_record.ToString("F0")}";
+        _scoreText.text = $"Счет: {_score.ToString("F0")}";
+        _score += 0.1f;
 
         if (_score > _record)
         {

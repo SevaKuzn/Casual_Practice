@@ -870,6 +870,8 @@ MonoBehaviour:
   _spawnPlace: {x: 12, y: -3.74}
   _minSpawnTime: 1
   _maxSpawnTime: 3
+  _maxWaveCountForSpeedUpgrade: 3
+  _upgradeSpeed: 1
 --- !u!4 &688551211
 Transform:
   m_ObjectHideFlags: 0

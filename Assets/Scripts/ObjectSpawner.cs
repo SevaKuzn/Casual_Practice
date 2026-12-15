@@ -1,45 +1,53 @@
 using System.Runtime.CompilerServices;
-using System.Threading;
-using System.Timers;
 using UnityEngine;
-using System.Collections;
 
 public class ObjectSpawner : MonoBehaviour
 {
-    [SerializeField] private ObjectMove objMove;
     [SerializeField] private GameObject _prefab;
     [SerializeField] private Vector2 _spawnPlace;
     [SerializeField]  private float _minSpawnTime;
     [SerializeField]  private float _maxSpawnTime;
+    [SerializeField] private int _maxWaveCountForSpeedUpgrade;
+    [SerializeField] private float _upgradeSpeed;
+    [SerializeField] private float _startSpeed = 5f;
 
     private float _randSpawnTime;
-    private bool _isTimer = false;
+    private int _randEnemySpawn;
     private float _timer = 0;
-
+    private int _currentWaveCount;
+    private float _currentEnemySpeed;
     private void Start()
     {
         _randSpawnTime = GetRandomSpawnTime();
+        _currentEnemySpeed = _startSpeed;
     }
 
     private void Update()
     {
-        if (_isTimer)
+        _timer += Time.deltaTime;
+        if (_timer >= _randSpawnTime)
         {
-            _isTimer = false;
+            SpawnEnemy();
             _timer = 0f;
-            Instantiate(_prefab, _spawnPlace, Quaternion.identity);
             _randSpawnTime = GetRandomSpawnTime();
-            
-        }
+            _currentWaveCount++;
 
-        if (_timer <= _randSpawnTime)
-        {
-            _timer += Time.deltaTime;
+            if (_currentWaveCount >= _maxWaveCountForSpeedUpgrade)
+            {
+                _currentWaveCount = 0;
+                _currentEnemySpeed += _upgradeSpeed;
+                Debug.Log(123);
+            }
         }
-        else
-        {
-            _isTimer = true;
-        }
+    }
+
+    private void SpawnEnemy()
+    {
+        GameObject newEnemy = Instantiate(_prefab, _spawnPlace, Quaternion.identity);
+        ObjectMove moveScript = newEnemy.GetComponent<ObjectMove>();
+        moveScript.SetSpeed(_currentEnemySpeed);
+        Debug.Log(_currentEnemySpeed);
+        
     }
 
     private float GetRandomSpawnTime()

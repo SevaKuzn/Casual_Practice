@@ -157,8 +157,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ObjectMove
   _object: {fileID: 908943797057538993}
   _speed: 5
-  _updateSpeed: 2
-  IsUpgrade: 0
 --- !u!50 &2608863193995707021
 Rigidbody2D:
   serializedVersion: 5
