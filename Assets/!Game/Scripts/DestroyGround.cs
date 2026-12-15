@@ -14,7 +14,7 @@ public class DestroyGround : MonoBehaviour
     private IEnumerator Timer()
     {
         yield return new WaitForSeconds(_timer);
-        Destroy(_destroyedGround);
+        _destroyedGround.SetActive(false);
 
     }
 }
