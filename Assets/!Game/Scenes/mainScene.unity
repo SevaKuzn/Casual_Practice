@@ -1975,7 +1975,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3006bbae0c78b044b8d5c3b127c7aef2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DestroyGround
-  _timer: 4
+  _timer: 10
   _destroyedGround: {fileID: 585269199}
 --- !u!1001 &585682411
 PrefabInstance:
