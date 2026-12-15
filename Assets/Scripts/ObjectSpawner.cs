@@ -3,8 +3,10 @@ using UnityEngine;
 
 public class ObjectSpawner : MonoBehaviour
 {
-    [SerializeField] private GameObject _prefab;
-    [SerializeField] private Vector2 _spawnPlace;
+    [SerializeField] private GameObject _prefabSpike;
+    [SerializeField] private Vector2 _spawnPlaceSpike;
+    [SerializeField] private GameObject _prefabFlyEnemy;
+    [SerializeField] private Vector2 _spawnPlaceFlyEnemy;
     [SerializeField]  private float _minSpawnTime;
     [SerializeField]  private float _maxSpawnTime;
     [SerializeField] private int _maxWaveCountForSpeedUpgrade;
@@ -27,11 +29,10 @@ public class ObjectSpawner : MonoBehaviour
         _timer += Time.deltaTime;
         if (_timer >= _randSpawnTime)
         {
-            SpawnEnemy();
+            SpawnEnemy(Random.Range(0,2));
             _timer = 0f;
             _randSpawnTime = GetRandomSpawnTime();
             _currentWaveCount++;
-            Debug.Log($"{_currentWaveCount}, {_currentEnemySpeed}");
 
             if (_currentWaveCount == _maxWaveCountForSpeedUpgrade)
             {
@@ -41,12 +42,20 @@ public class ObjectSpawner : MonoBehaviour
         }
     }
 
-    private void SpawnEnemy()
+    private void SpawnEnemy(float randEnemy)
     {
-        GameObject newEnemy = Instantiate(_prefab, _spawnPlace, Quaternion.identity);
-        ObjectMove moveScript = newEnemy.GetComponent<ObjectMove>();
-        moveScript.UpgradeSpeed(_currentEnemySpeed);
-        Debug.Log(_currentEnemySpeed);
+        if (randEnemy == 0)
+        {
+            GameObject newEnemy = Instantiate(_prefabSpike, _spawnPlaceSpike, Quaternion.identity);
+            ObjectMove moveScript = newEnemy.GetComponent<ObjectMove>();
+            moveScript.UpgradeSpeed(_currentEnemySpeed);
+        }
+        if (randEnemy == 1)
+        {
+            GameObject newEnemy = Instantiate(_prefabFlyEnemy, _spawnPlaceFlyEnemy, Quaternion.identity);
+            ObjectMove moveScript = newEnemy.GetComponent<ObjectMove>();
+            moveScript.UpgradeSpeed(_currentEnemySpeed);
+        }
         
     }
 
