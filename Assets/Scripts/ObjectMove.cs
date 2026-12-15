@@ -21,12 +21,7 @@ public class ObjectMove : MonoBehaviour
 
     public void UpgradeSpeed(float updateSpeed)
     {
-        _speed += updateSpeed;
-        Debug.Log("upgrade");
-    }
-
-    public void SetSpeed(float newSpeed)
-    {
-        _speed += newSpeed;
+        _speed = updateSpeed;
+        Debug.Log($"upgrade, {_speed}");
     }
 }

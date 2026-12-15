@@ -14,7 +14,7 @@ public class ObjectSpawner : MonoBehaviour
     private float _randSpawnTime;
     private int _randEnemySpawn;
     private float _timer = 0;
-    private int _currentWaveCount;
+    private int _currentWaveCount = 0;
     private float _currentEnemySpeed;
     private void Start()
     {
@@ -31,12 +31,12 @@ public class ObjectSpawner : MonoBehaviour
             _timer = 0f;
             _randSpawnTime = GetRandomSpawnTime();
             _currentWaveCount++;
+            Debug.Log($"{_currentWaveCount}, {_currentEnemySpeed}");
 
-            if (_currentWaveCount >= _maxWaveCountForSpeedUpgrade)
+            if (_currentWaveCount == _maxWaveCountForSpeedUpgrade)
             {
                 _currentWaveCount = 0;
                 _currentEnemySpeed += _upgradeSpeed;
-                Debug.Log(123);
             }
         }
     }
@@ -45,7 +45,7 @@ public class ObjectSpawner : MonoBehaviour
     {
         GameObject newEnemy = Instantiate(_prefab, _spawnPlace, Quaternion.identity);
         ObjectMove moveScript = newEnemy.GetComponent<ObjectMove>();
-        moveScript.SetSpeed(_currentEnemySpeed);
+        moveScript.UpgradeSpeed(_currentEnemySpeed);
         Debug.Log(_currentEnemySpeed);
         
     }

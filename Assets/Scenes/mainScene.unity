@@ -865,13 +865,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f2380fbe2011cda46b1e3ca028e6d025, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ObjectSpawner
-  objMove: {fileID: 3429622396119232909, guid: 2dba7b0d135ab28458a70c0aedd98b22, type: 3}
   _prefab: {fileID: 908943797057538993, guid: 2dba7b0d135ab28458a70c0aedd98b22, type: 3}
   _spawnPlace: {x: 12, y: -3.74}
   _minSpawnTime: 1
   _maxSpawnTime: 3
   _maxWaveCountForSpeedUpgrade: 3
-  _upgradeSpeed: 1
+  _upgradeSpeed: 2
+  _startSpeed: 5
 --- !u!4 &688551211
 Transform:
   m_ObjectHideFlags: 0
@@ -1889,6 +1889,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   _rb: {fileID: 2039053117}
   _jumpForce: 12
+  _defaultScale: {x: 1, y: 2}
+  _downScale: {x: 3, y: 0.5}
 --- !u!1 &2136399220
 GameObject:
   m_ObjectHideFlags: 0
