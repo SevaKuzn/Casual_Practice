@@ -8,6 +8,8 @@ public class PlayerController : MonoBehaviour
 {
     [SerializeField] private Rigidbody2D _rb;
     [SerializeField] private float _jumpForce;
+    [SerializeField] private AudioSource _jumpSound;
+    [SerializeField] private AudioSource _deathSound;
     private bool _isGround = false;
     private float _dontJumpForce = 0f;
     private float _currentJumpForce;
@@ -46,12 +48,14 @@ public class PlayerController : MonoBehaviour
     {
         if (_isGround && (Keyboard.current.spaceKey.wasPressedThisFrame || Keyboard.current.wKey.wasPressedThisFrame))
             {
+                _jumpSound.Play();
                 _rb.AddForce(Vector2.up * _currentJumpForce, ForceMode2D.Impulse);
             }
     }
 
     private void Death()
     {
+        _deathSound.Play();
         Time.timeScale = 0f;
     }
 }
